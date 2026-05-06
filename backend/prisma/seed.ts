@@ -8,13 +8,13 @@
 
 import { PrismaClient } from '@prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
-import { Client } from 'pg';
+import { Pool } from 'pg';
 import * as dotenv from 'dotenv';
 
 dotenv.config();
 
 const connectionString = `${process.env.DATABASE_URL}`;
-const client = new Client({ 
+const pool = new Pool({ 
   connectionString,
   ssl: {
     rejectUnauthorized: false
@@ -23,8 +23,7 @@ const client = new Client({
 let prisma: PrismaClient;
 
 async function main() {
-  await client.connect();
-  const adapter = new PrismaPg(client);
+  const adapter = new PrismaPg(pool);
   prisma = new PrismaClient({ adapter });
 
   console.log('🌱 Seeding OrderKing database…');
@@ -278,4 +277,5 @@ main()
   })
   .finally(async () => {
     await prisma.$disconnect();
+    await pool.end();
   });
