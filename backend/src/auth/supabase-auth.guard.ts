@@ -9,7 +9,7 @@ import { ConfigService } from '@nestjs/config';
 import { Request } from 'express';
 
 interface AuthenticatedRequest extends Request {
-  user: unknown;
+  user: any;
 }
 
 /**

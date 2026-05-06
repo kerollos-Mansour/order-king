@@ -7,10 +7,26 @@
  */
 
 import { PrismaClient } from '@prisma/client';
+import { PrismaPg } from '@prisma/adapter-pg';
+import { Client } from 'pg';
+import * as dotenv from 'dotenv';
 
-const prisma = new PrismaClient();
+dotenv.config();
+
+const connectionString = `${process.env.DATABASE_URL}`;
+const client = new Client({ 
+  connectionString,
+  ssl: {
+    rejectUnauthorized: false
+  }
+});
+let prisma: PrismaClient;
 
 async function main() {
+  await client.connect();
+  const adapter = new PrismaPg(client);
+  prisma = new PrismaClient({ adapter });
+
   console.log('🌱 Seeding OrderKing database…');
 
   // ── Clear existing data ────────────────────────────────────────────────────

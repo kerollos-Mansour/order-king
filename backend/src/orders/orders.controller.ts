@@ -20,7 +20,7 @@ import { PlaceOrderDto } from './dto/place-order.dto';
 import { UpdateOrderStatusDto } from './dto/update-order-status.dto';
 import { SupabaseAuthGuard } from '../auth/supabase-auth.guard';
 import { CurrentUser } from '../auth/current-user.decorator';
-import { SupabaseUser } from '../auth/supabase-user.type';
+import type { SupabaseUser } from '../auth/supabase-user.type';
 
 @ApiTags('Orders')
 @Controller('orders')
